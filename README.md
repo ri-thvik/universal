@@ -309,4 +309,5 @@ supporting its development — every contribution is appreciated.
 * No payment information is collected, stored or processed by this app — everything happens on Razorpay's page.
 * No pop-ups, no auto-redirects, no fake success states, no pressure.
 #   u n i v e r s a l _ d o w n l o a d e r  
+ #   u n i v e r s a l  
  

@@ -9,6 +9,8 @@ import { GET as downloadsGet } from '@/app/api/downloads/route';
 import { GET as healthGet } from '@/app/api/health/route';
 import { logger } from '@/lib/core/logger';
 
+process.env.VERCEL = '1';
+process.env.YTDLP_PATH = 'none';
 process.env.UMD_DISABLE_ENGINE = '1';
 process.env.UMD_DISABLE_LOCAL_FILES = '1';
 
@@ -44,10 +46,9 @@ async function main() {
   if (dl.status !== 503) throw new Error('expected POST /api/download to be 503 in serverless mode');
   if (payload.engine !== 'metadata-only') throw new Error('expected analyze to fall back to metadata-only');
   logger.info('SERVERLESS VERIFICATION PASSED');
-  process.exit(0);
 }
 
 main().catch((error) => {
   logger.error('verification failed', { error: (error as Error).message });
-  process.exit(1);
+  process.exitCode = 1;
 });

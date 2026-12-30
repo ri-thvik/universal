@@ -12,6 +12,8 @@ next-env.d.ts
 
 # local media storage (created at runtime)
 media/
+!src/lib/media/
+!src/lib/media/**
 data/
 
 # environment

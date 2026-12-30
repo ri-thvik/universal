@@ -7,6 +7,10 @@ import type { NextConfig } from 'next';
  */
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  experimental: {
+    cpus: 1,
+    workerThreads: true,
+  },
   // Local media engine binaries and local-only folders must never be traced
   // into a serverless function: they are multi-megabyte files that this
   // deployment cannot use anyway.

@@ -1,3 +1,4 @@
+import path from 'node:path';
 import { describe, expect, test } from './harness';
 import { detectPlatform, PLATFORMS } from '@/lib/platforms';
 import { validatePublicUrl, sanitizeFilename, safeJoin, extensionFor, isSupportedHost, looksLikeDirectMedia } from '@/lib/core/security';
@@ -107,7 +108,7 @@ describe('filename safety', () => {
 
   test('safeJoin refuses to escape the storage directory', () => {
     expect(() => safeJoin('/tmp/media', '../../../etc/passwd')).toThrow();
-    expect(safeJoin('/tmp/media', 'video.mp4')).toContain('/tmp/media/');
+    expect(safeJoin('/tmp/media', 'video.mp4')).toContain(`${path.join('tmp', 'media')}${path.sep}`);
   });
 
   test('maps containers to safe extensions', () => {
